@@ -6,6 +6,6 @@
     emacs-package-flake.lib.mkOutputs {
       name = "typit";
       srcDir = ./.;
-      deps = ["f" "mmt"];
+      deps = ["f"];
     };
 }

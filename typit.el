@@ -5,7 +5,7 @@
 ;; Author: Mark Karpov <markkarpov92@gmail.com>
 ;; URL: https://github.com/mrkkrp/typit
 ;; Version: 0.3.0
-;; Package-Requires: ((emacs "24.4") (f "0.18") (mmt "0.1.1"))
+;; Package-Requires: ((emacs "24.4") (f "0.18"))
 ;; Keywords: games
 ;;
 ;; This file is not part of GNU Emacs.
@@ -35,7 +35,6 @@
 
 (require 'cl-lib)
 (require 'f)
-(require 'mmt)
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -234,7 +233,9 @@ BODY.  It describes what to do when contents of the buffer
 generated in BODY are shown to the user.  By the time the buffer
 is shown it's in a read-only state."
   (declare (indent defun))
-  (mmt-with-gensyms (buffer window value)
+  (let ((buffer (make-symbol "buffer"))
+        (window (make-symbol "window"))
+        (value (make-symbol "value")))
     `(let ((,buffer (get-buffer-create "*typit*")))
        (with-current-buffer ,buffer
          (with-current-buffer-window
